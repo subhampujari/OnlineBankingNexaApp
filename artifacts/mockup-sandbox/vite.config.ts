@@ -5,23 +5,27 @@ import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 import { mockupPreviewPlugin } from "./mockupPreviewPlugin";
 
-const rawPort = process.env.PORT;
-
+// Safe PORT handling (no crash in Netlify)
 const port = process.env.PORT ? Number(process.env.PORT) : 5173;
 
 if (Number.isNaN(port) || port <= 0) {
   console.warn(`Invalid PORT value, falling back to 5173`);
 }
 
+// Safe BASE_PATH handling
 const basePath = process.env.BASE_PATH || "/";
 
 export default defineConfig({
   base: basePath,
+
   plugins: [
-    mockupPreviewPlugin(),
+    // Disable preview plugin in production
+    process.env.NODE_ENV !== "production" && mockupPreviewPlugin(),
+
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
+
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
       ? [
@@ -32,17 +36,21 @@ export default defineConfig({
           ),
         ]
       : []),
-  ],
+  ].filter(Boolean),
+
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "src"),
     },
   },
+
   root: path.resolve(import.meta.dirname),
+
   build: {
     outDir: path.resolve(import.meta.dirname, "dist"),
     emptyOutDir: true,
   },
+
   server: {
     port,
     host: "0.0.0.0",
@@ -52,6 +60,7 @@ export default defineConfig({
       deny: ["**/.*"],
     },
   },
+
   preview: {
     port,
     host: "0.0.0.0",
