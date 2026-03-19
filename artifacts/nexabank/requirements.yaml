@@ -1,0 +1,20 @@
+packages:
+  "framer-motion": "For premium page transitions, smooth enter animations, and staggered list reveals"
+  "recharts": "For the dashboard financial charts (income/expenses, savings rate)"
+  "date-fns": "For formatting transaction dates and dashboard time periods"
+  "lucide-react": "For beautiful, consistent iconography across the banking interface"
+
+images:
+  - path: "artifacts/nexabank/public/images/logo.png"
+    description: "Minimalist elegant geometric logo mark for a premium bank named NexaBank, using gold and deep navy colors, transparent background"
+    aspect_ratio: "1:1"
+  - path: "artifacts/nexabank/public/images/hero-bg.png"
+    description: "Abstract elegant dark navy and gold gradient background with subtle geometric glassmorphism patterns, premium finance style"
+    aspect_ratio: "16:9"
+  - path: "artifacts/nexabank/public/images/auth-bg.png"
+    description: "Dark sleek architectural rendering with subtle gold lighting, premium and trustworthy mood, dark mode"
+    aspect_ratio: "16:9"
+
+notes:
+  - "JWT token must be stored in localStorage under the key 'token' for the customFetch client to pick it up automatically."
+  - "Using `@workspace/api-client-react` for all API calls as specified."

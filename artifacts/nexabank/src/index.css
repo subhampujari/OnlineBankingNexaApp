@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: 'Cinzel', serif;
+  --font-sans: 'Outfit', sans-serif;
+
+  /* NexaBank Premium Dark Theme */
+  --color-background: 224 71% 4%;
+  --color-foreground: 210 40% 98%;
+  
+  --color-card: 224 71% 8%;
+  --color-card-foreground: 210 40% 98%;
+  --color-card-border: 224 30% 15%;
+
+  --color-popover: 224 71% 8%;
+  --color-popover-foreground: 210 40% 98%;
+  --color-popover-border: 224 30% 15%;
+
+  --color-primary: 43 74% 49%; /* Premium Gold */
+  --color-primary-foreground: 224 71% 4%;
+  
+  --color-secondary: 224 30% 15%;
+  --color-secondary-foreground: 210 40% 98%;
+
+  --color-muted: 224 30% 15%;
+  --color-muted-foreground: 215 20% 65%;
+
+  --color-accent: 224 30% 15%;
+  --color-accent-foreground: 43 74% 49%;
+
+  --color-destructive: 0 84% 60%;
+  --color-destructive-foreground: 210 40% 98%;
+
+  --color-success: 142 71% 45%;
+  --color-success-foreground: 210 40% 98%;
+
+  --color-border: 224 30% 15%;
+  --color-input: 224 30% 15%;
+  --color-ring: 43 74% 49%;
+
+  --color-sidebar: 224 71% 6%;
+  --color-sidebar-foreground: 210 40% 98%;
+  --color-sidebar-border: 224 30% 15%;
+  --color-sidebar-primary: 43 74% 49%;
+  --color-sidebar-primary-foreground: 224 71% 4%;
+  --color-sidebar-accent: 224 30% 15%;
+  --color-sidebar-accent-foreground: 210 40% 98%;
+  --color-sidebar-ring: 43 74% 49%;
+
+  --color-chart-1: 43 74% 49%;
+  --color-chart-2: 210 40% 98%;
+  --color-chart-3: 224 30% 30%;
+  --color-chart-4: 215 20% 65%;
+  --color-chart-5: 0 84% 60%;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+}
+
+:root {
+  --background: 224 71% 4%;
+  --foreground: 210 40% 98%;
+  --card: 224 71% 8%;
+  --card-foreground: 210 40% 98%;
+  --popover: 224 71% 8%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 43 74% 49%;
+  --primary-foreground: 224 71% 4%;
+  --secondary: 224 30% 15%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 224 30% 15%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 224 30% 15%;
+  --accent-foreground: 43 74% 49%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 224 30% 15%;
+  --input: 224 30% 15%;
+  --ring: 43 74% 49%;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    @apply bg-background text-foreground font-sans antialiased;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground overflow-x-hidden;
+    /* Subtle noise texture for premium feel */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-semibold tracking-wide;
+  }
+}
+
+/* Custom Scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  @apply bg-card/60 backdrop-blur-xl border border-white/5 shadow-2xl;
+}
+
+.gold-gradient-text {
+  @apply bg-gradient-to-r from-primary via-yellow-200 to-primary bg-clip-text text-transparent;
+}
